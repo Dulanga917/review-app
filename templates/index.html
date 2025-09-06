@@ -1,0 +1,53 @@
+<!-- templates/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Review Sentiment Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; max-width:700px }
+    textarea { width:100%; height:120px }
+    input { width:100%; padding:8px; margin:6px 0 }
+    button { padding:8px 16px }
+    #result { margin-top:16px; font-weight: bold }
+  </style>
+</head>
+<body>
+  <h1>Review Sentiment (Demo)</h1>
+  <form id="frm">
+    <label>Review text</label><br>
+    <textarea id="review_text" placeholder="Type a review...">Great app, very useful!</textarea><br>
+
+    <label>Helpful votes</label><br>
+    <input id="num_helpful_votes" type="number" placeholder="Number of helpful votes" value="0"><br>
+
+    <label>User age</label><br>
+    <input id="user_age" type="number" placeholder="Age" value="25"><br>
+
+    <button type="submit">Predict</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("frm").addEventListener("submit", async function(e){
+      e.preventDefault();
+      const payload = {
+        review_text: document.getElementById("review_text").value,
+        num_helpful_votes: Number(document.getElementById("num_helpful_votes").value) || 0,
+        user_age: Number(document.getElementById("user_age").value) || 0
+      };
+
+      const res = await fetch("/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      document.getElementById("result").innerText =
+        `Prediction: ${data.prediction} — Probability: ${data.probability ? (data.probability*100).toFixed(1) + '%' : 'N/A'}`;
+    });
+  </script>
+</body>
+</html>
