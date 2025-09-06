@@ -37,8 +37,8 @@ def predict():
     # Build dataframe with same columns the pipeline expects
     input_df = pd.DataFrame([{
         "review_text": review_text,
-        "num_helpful_votes": num_helpful_votes,
-        "user_age": user_age
+        "num_helpful_votes": float(num_helpful_votes),
+        "user_age": float(user_age)
     }])
 
     # Prediction & probability (probability for positive class)
